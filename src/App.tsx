@@ -53,12 +53,12 @@ export default function App() {
       const tid = players[currentPlayer.id]?.teamId === "B" ? "B" : "A";
       return tid === "A" ? settings.firstBall : otherBall(settings.firstBall);
     } else {
-      // 개인전: 순서 index에 따라 첫 선수는 firstBall, 그 다음은 반대
-      const idx = order.indexOf(currentPlayer.id);
-      return idx % 2 === 0 ? settings.firstBall : otherBall(settings.firstBall);
+      const turnNumber = totalInnings;
+      return turnNumber % 2 === 1
+        ? settings.firstBall
+        : otherBall(settings.firstBall);
     }
-  }, [settings, currentPlayer, players, order]);
-
+  }, [settings, currentPlayer, players, order, totalInnings]);
   return (
     <div>
       <div className="container safe">
